@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a10">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<meta name="application-name" content="Kernel Panic Systems">
+<meta name="msapplication-TileColor" content="#080a10">
+<meta name="description" content="Kernel Panic Systems — Association d'informatique et de cybersécurité de l'ESIEA Paris. Projets open-source, CTF, formations et le KPS Pingu Run Challenge.">
+<title>Kernel Panic Systems — Red Team / Blue Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading kps-site">
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<symbol id="pingu" viewbox="0 0 200 230">
+<defs>
+<lineargradient id="bodyGrad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#284b5b"></stop><stop offset=".55" stop-color="#142f40"></stop><stop offset="1" stop-color="#0b2434"></stop></lineargradient>
+<lineargradient id="bellyGrad" x1="0" x2=".7" y1="0" y2="1"><stop stop-color="#fffef5"></stop><stop offset="1" stop-color="#dcefe8"></stop></lineargradient>
+<lineargradient id="beakGrad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffd98f"></stop><stop offset="1" stop-color="#e99d57"></stop></lineargradient>
+<lineargradient id="scarfGrad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a4e8d3"></stop><stop offset="1" stop-color="#55b7b0"></stop></lineargradient>
+</defs>
+<g class="pingu-waddle">
+<ellipse cx="100" cy="215" fill="#164252" opacity=".15" rx="61" ry="10"></ellipse>
+<path d="M48 103C34 123 27 160 42 179c9 11 22 1 28-13l11-39z" fill="#193c4d" stroke="#0d2939" stroke-width="3"></path>
+<path d="M152 103c14 20 21 57 6 76-9 11-22 1-28-13l-11-39z" fill="#193c4d" stroke="#0d2939" stroke-width="3"></path>
+<ellipse cx="100" cy="132" fill="url(#bodyGrad)" rx="62" ry="78" stroke="#0b2637" stroke-width="4"></ellipse>
+<ellipse cx="100" cy="148" fill="url(#bellyGrad)" rx="43" ry="57"></ellipse>
+<ellipse cx="100" cy="74" fill="url(#bodyGrad)" rx="54" ry="55" stroke="#0b2637" stroke-width="4"></ellipse>
+<!-- Pingu's soft knitted winter beanie -->
+<path d="M49 67C47 36 68 16 100 15c32 1 53 21 51 52l-10 10c-25-9-57-9-82 0z" fill="#c7dcf7" stroke="#91b6dd" stroke-width="3"></path>
+<path d="M51 60c27 9 71 9 98 0l-1 15c-30 10-67 10-96 0z" fill="#e6f0ff" stroke="#a9c5e6" stroke-width="2"></path>
+<path d="M62 43l4 18m12-27 2 22m19-24v23m20-22-2 23m20-17-5 19" opacity=".75" stroke="#a4c1e3" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="100" cy="16" fill="#edf5ff" r="13" stroke="#a9c5e6" stroke-width="2"></circle>
+<path d="M92 15q8-8 16 0m-14 5q6 6 12 0" fill="none" stroke="#b7cde8" stroke-linecap="round" stroke-width="2"></path>
+<ellipse cx="100" cy="92" fill="#fffdf4" rx="36" ry="31"></ellipse>
+<ellipse cx="66" cy="97" fill="#f4aeb9" opacity=".42" rx="9" ry="6"></ellipse><ellipse cx="134" cy="97" fill="#f4aeb9" opacity=".42" rx="9" ry="6"></ellipse>
+<g class="pingu-eyes">
+<ellipse cx="81" cy="76" fill="#fff" rx="7" ry="10"></ellipse><ellipse cx="119" cy="76" fill="#fff" rx="7" ry="10"></ellipse>
+<ellipse cx="83" cy="78" fill="#142c39" rx="3.5" ry="6"></ellipse><ellipse cx="117" cy="78" fill="#142c39" rx="3.5" ry="6"></ellipse>
+<circle cx="84" cy="75" fill="#fff" r="1.5"></circle><circle cx="118" cy="75" fill="#fff" r="1.5"></circle>
+</g>
+<path d="M88 96Q100 88 112 96L100 109Z" fill="url(#beakGrad)" stroke="#d68e4f" stroke-width="2"></path>
+<path d="M50 112Q100 129 150 112L145 128Q100 145 55 128Z" fill="url(#scarfGrad)" stroke="#4b9f9b" stroke-width="2"></path>
+<path d="M126 126l13 35-18 6-10-35z" fill="#72cbbb" stroke="#4b9f9b" stroke-width="2"></path>
+<path d="M73 200q-18 3-28 13 19 9 45 1l7-7z" fill="url(#beakGrad)" stroke="#d48c50" stroke-width="2"></path>
+<path d="M107 207l9 7q24 8 43-1-11-11-29-13z" fill="url(#beakGrad)" stroke="#d48c50" stroke-width="2"></path>
+<path d="M74 44q26-23 51-4" fill="none" opacity=".16" stroke="#ffffff" stroke-linecap="round" stroke-width="3"></path>
+<path d="M60 147q-9 18-4 30" fill="none" opacity=".1" stroke="#ffffff" stroke-linecap="round" stroke-width="3"></path>
+</g>
+</symbol>
+<symbol id="fish" viewbox="0 0 60 40">
+<path d="M8 20Q24 1 43 20 24 39 8 20Z" fill="#f2d18d" stroke="#bc9359" stroke-width="2"></path>
+<path d="M42 20l15-12v24z" fill="#e9b86f" stroke="#bc9359" stroke-width="2"></path>
+<circle cx="20" cy="17" fill="#385564" r="2.5"></circle>
+<path d="M27 7l5-6 4 9" fill="#f5dfb1" stroke="#bc9359" stroke-width="1.5"></path>
+</symbol>
+<symbol id="footprint" viewbox="0 0 30 38">
+<ellipse cx="15" cy="24" fill="#80b9ad" rx="7" ry="10"></ellipse>
+<circle cx="6" cy="10" fill="#80b9ad" r="3"></circle><circle cx="13" cy="6" fill="#80b9ad" r="3.2"></circle><circle cx="20" cy="8" fill="#80b9ad" r="3"></circle><circle cx="25" cy="14" fill="#80b9ad" r="2.5"></circle>
+</symbol>
+</svg>
+<div id="preloader" aria-label="Kernel Panic Systems boot">
+  <div class="boot-scene">
+    <div class="boot-pingu"><svg class="mascot pingu-shadow" viewBox="0 0 200 230"><use href="#pingu"/></svg></div>
+    <div class="boot-platform"></div>
+    <div class="boot-title">KERNEL PANIC SYSTEMS</div>
+    <div class="boot-sub">Initialisation des systèmes…</div>
+    <div class="boot-bar"><span id="bootProgress"></span></div>
+    <div class="boot-message" id="bootMessage">Chargement des modules KPS</div>
+  </div>
+</div>
+<div id="pageProgress" aria-hidden="true"><span id="pageProgressFill"></span></div>
+<aside id="scrollBuddy" aria-label="Pingu suit ta progression dans la page">
+  <div class="scroll-footprints" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span></div>
+  <div class="scroll-rail" aria-hidden="true"></div>
+  <button id="scrollPingu" type="button" aria-label="Pingu, compagnon de navigation">
+    <svg viewBox="0 0 200 230"><use href="#pingu"/></svg><span class="scroll-pingu-smile" aria-hidden="true">⌣</span>
+  </button>
+</aside>
+
+<header class="header">
+ <div class="wrap header-inner">
+  <a class="brand" href="#home" aria-label="Kernel Panic Systems accueil">
+   <span class="brand-seal nav-pingu" id="navPingu" role="img" aria-label="Pingu"><svg viewBox="0 0 200 230"><use href="#pingu"/><path class="nav-smile" d="M89 113 Q100 124 111 113" fill="none" stroke="#ff6b79" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+   <span><span class="brand-name">KERNEL PANIC SYSTEMS</span><span class="brand-sub">INFORMATIQUE · CYBERSÉCURITÉ</span></span>
+  </a>
+  <nav class="nav" id="nav">
+   <a href="#about">À propos</a><a href="#projects">Projets</a><a href="#formations">Formations</a><a href="#writeups">Writeups</a><a href="#technos">Technos</a><a href="#events">Événements</a><a href="#team">Équipe</a>
+   <a class="nav-cta" href="#glacier">Pingu Run ↗</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="kps-hero" id="home">
+ <div class="kps-grid-bg"></div><div class="starfield" id="starfield"></div><div class="snow-layer" id="snowLayer"></div>
+ <div class="wrap kps-hero-inner">
+  <div class="kps-hero-copy">
+   <div class="kps-terminal-kicker"><span class="kicker-dot"></span> ESIEA PARIS <span>/</span> ASSOCIATION 1998—2026</div>
+   <h1>Kernel Panic<br><em>Systems.</em></h1>
+   <p class="kps-lead">Passionnés d'informatique et de cybersécurité. On attaque, on défend, on partage.</p>
+   <p class="kps-sublead">CTF, projets open-source, formations et conférences : une communauté qui apprend en construisant, teste ses idées et partage ses découvertes.</p>
+   <div class="hero-actions">
+    <a class="btn-primary" href="#projects">Explorer nos projets <span>↗</span></a>
+    <a class="btn-ghost" href="#glacier">Jouer avec Pingu <span>↓</span></a>
+   </div>
+   <div class="kps-hero-tags"><span>RED TEAM</span><i></i><span>BLUE TEAM</span><i></i><span>OPEN SOURCE</span></div>
+  </div>
+  <div class="kps-hero-console">
+   <div class="kps-console-top"><span><i></i><i></i><i></i></span><b>root@kps:~</b><small>bash — 80×24</small></div>
+   <div class="kps-console-body">
+    <div class="kps-command"><span>$</span> systemctl status kps.service</div>
+    <div class="kps-service"><b>● active (running)</b><span>Kernel Panic Systems</span></div>
+    <div class="kps-console-rule"></div>
+    <div class="kps-terminal-line"><span class="red">[RED TEAM]</span> Offensive security</div>
+    <div class="kps-terminal-line"><span class="blue">[BLUE TEAM]</span> Defensive security</div>
+    <div class="kps-terminal-line"><span class="green">[OPEN SOURCE]</span> Build & share</div>
+    <div class="kps-console-pingu">
+      <button id="heroPingu" type="button" aria-label="Pingu, mascot KPS">
+       <svg viewBox="0 0 200 230"><use href="#pingu"/></svg>
+      </button>
+      <div><small>COMPANION PROCESS</small><b>pingu.service</b><span>always running ✦</span></div>
+    </div>
+   </div>
+   <div class="kps-console-foot"><span>SYS / ESIEA PARIS</span><span>STATUS: NOMINAL</span></div>
+  </div>
+ </div>
+ <div class="kps-hero-bottom"><div class="wrap"><span>01 / 07 — WHO WE ARE</span><span>SCROLL TO EXPLORE <b>↓</b></span></div></div>
+</section>
+
+<div class="kps-signal-strip" aria-label="KPS activities">
+ <div class="wrap"><span>CAPTURE THE FLAG</span><i>✳</i><span>OPEN-SOURCE</span><i>✳</i><span>CYBERSECURITY</span><i>✳</i><span>TECH WORKSHOPS</span><i>✳</i><span>COMMUNITY</span></div>
+</div>
+
+<section class="kps-section" id="about">
+ <div class="wrap">
+  <div class="kps-section-head reveal">
+   <div class="eyebrow">~/about · KERNEL PANIC SYSTEMS</div>
+   <h2>On attaque.<br><em>On défend. On partage.</em></h2>
+   <p>Kernel Panic Systems est une association étudiante d'informatique et de cybersécurité de l'ESIEA Paris, basée sur le campus d'Ivry-sur-Seine. Son approche associe pratique technique, entraide et partage de connaissances.</p>
+  </div>
+  <div class="kps-about-grid">
+   <article class="kps-about-card red reveal"><span class="kps-card-index">01 / OFFENSIVE</span><div class="kps-about-icon">⌁</div><h3>Red Team</h3><p>Comprendre comment les systèmes peuvent être attaqués à travers les CTF, l'analyse de vulnérabilités et l'exploration technique.</p><span class="kps-card-foot">WEB · REVERSE · CRYPTO · PWN</span></article>
+   <article class="kps-about-card blue reveal"><span class="kps-card-index">02 / DEFENSIVE</span><div class="kps-about-icon">⬡</div><h3>Blue Team</h3><p>Développer les bons réflexes, analyser les risques et apprendre à mieux protéger les systèmes et les utilisateurs.</p><span class="kps-card-foot">SECURITY · ANALYSIS · AWARENESS</span></article>
+   <article class="kps-about-card neutral reveal"><span class="kps-card-index">03 / COMMUNITY</span><div class="kps-about-icon">⌘</div><h3>Open Source</h3><p>Construire des outils, expérimenter ensemble, documenter les solutions et transmettre les connaissances.</p><span class="kps-card-foot">BUILD · LEARN · SHARE</span></article>
+  </div>
+ </div>
+</section>
+
+<section class="kps-section kps-section-alt" id="projects">
+ <div class="wrap">
+  <div class="kps-section-heading reveal"><div><div class="eyebrow">~/projets · OPEN SOURCE</div><h2>Ce qu'on <em>construit.</em></h2></div><a class="kps-text-link" href="https://kernel.panic.systems/projets/" target="_blank" rel="noopener">Tous les projets sur KPS ↗</a></div>
+  <p class="kps-section-intro reveal">Des projets open-source, des outils de sécurité et des expérimentations techniques développés par l'association.</p>
+  <div class="kps-project-grid">
+   <article class="kps-project-card kps-project-feature reveal">
+    <div class="kps-project-top"><span class="kps-project-label">FEATURED PROJECT / 2026</span><span class="kps-project-mark">01</span></div>
+    <div class="kps-project-visual kps-visual-terminal"><div class="kps-mini-terminal"><span>$ kp-war --start-session</span><b>code runner <i>●</i></b><small>compile · execute · evaluate · rank</small></div><div class="kps-visual-orbit"></div></div>
+    <h3>Kp-war</h3><p>Une plateforme de jugement de code conçue pour gamifier les formations en présentiel. Les participants écrivent et compilent leurs solutions ; les résultats sont testés et un classement est affiché pendant la session.</p>
+    <div class="kps-tags"><span>GOLANG</span><span>SVELTE 5</span><span>DOCKER</span><span>NIX</span></div>
+    <div class="kps-project-bottom"><small>16 JUIN 2026 · EN BÊTA</small><a href="https://kernel.panic.systems/projets/kp-war/" target="_blank" rel="noopener">Lire le projet ↗</a></div>
+   </article>
+   <article class="kps-project-card reveal">
+    <div class="kps-project-top"><span class="kps-project-label">WEB / ASSOCIATION</span><span class="kps-project-mark">02</span></div>
+    <div class="kps-project-visual kps-visual-browser"><div class="kps-browser-window"><span>kernel.panic.systems</span><div><i></i><i></i><i></i></div><b>KERNEL<br>PANIC<br>SYSTEMS</b></div></div>
+    <h3>Site web KPS</h3><p>La vitrine publique de l'association : présentation, blog, organigramme, projets et espace CTF. Une plateforme pensée pour centraliser les activités et les ressources de KPS.</p>
+    <div class="kps-tags"><span>ASTRO 6</span><span>SVELTE 5</span><span>TAILWIND CSS</span><span>BUN</span></div>
+    <div class="kps-project-bottom"><small>15 JANVIER 2025 · EN PRODUCTION</small><a href="https://kernel.panic.systems/projets/site-kps/" target="_blank" rel="noopener">Lire le projet ↗</a></div>
+   </article>
+  </div>
+  <div class="kps-fact-note reveal"><span>NOTE KPS</span><p>Kp-war est une plateforme de jugement de code pour les formations ; le site officiel précise qu'il ne s'agit pas d'une plateforme CTF.</p></div>
+ </div>
+</section>
+
+<section class="kps-section" id="formations">
+ <div class="wrap">
+  <div class="kps-section-heading reveal"><div><div class="eyebrow">~/formations · LEARNING LAB</div><h2>Apprendre en <em>pratiquant.</em></h2></div><a class="kps-text-link" href="https://kernel.panic.systems/formations/" target="_blank" rel="noopener">Voir les formations ↗</a></div>
+  <p class="kps-section-intro reveal">Ateliers internes, supports de cours, exercices pratiques et ressources pour monter en compétences.</p>
+  <div class="kps-training-row reveal">
+   <div class="kps-training-date"><b>12</b><span>MAR<br>2026</span></div>
+   <div class="kps-training-copy"><span class="kps-project-label">FORMATION · DÉBUTANT</span><h3>Introduction à la ligne de commande Linux</h3><p>Maîtriser le terminal pour naviguer, manipuler des fichiers et enchaîner des commandes — une base utile pour tous les pôles.</p><div class="kps-tags"><span>BASH</span><span>VIM</span><span>LINUX</span></div></div>
+   <div class="kps-training-arrow">↗</div>
+  </div>
+  <div class="kps-training-foot reveal"><span>FORMAT</span><b>WORKSHOPS · EXERCICES · RESSOURCES</b><span>APPRENDRE ENSEMBLE</span></div>
+ </div>
+</section>
+
+<section class="kps-section kps-section-alt" id="writeups">
+ <div class="wrap">
+  <div class="kps-section-heading reveal"><div><div class="eyebrow">~/writeups · CAPTURE THE FLAG</div><h2>Comprendre pour <em>sécuriser.</em></h2></div><a class="kps-text-link" href="https://kernel.panic.systems/writeups/" target="_blank" rel="noopener">Tous les writeups ↗</a></div>
+  <p class="kps-section-intro reveal">Les solutions détaillées des épreuves CTF : web, reverse, crypto, pwn et forensics. Chaque writeup documente une méthode et partage ce qui a été appris.</p>
+  <div class="kps-writeup-grid">
+   <a class="kps-writeup-card reveal" href="https://kernel.panic.systems/writeups/la_force_du_collectif/" target="_blank" rel="noopener">
+    <div class="kps-writeup-top"><span>OSINT / 50 PTS</span><b>EASY</b></div><h3>La force du collectif</h3><p>Opération Culot — Bpifrance. Un travail d'enquête OSINT autour de la recherche et de la vérification d'informations.</p><div class="kps-writeup-bottom"><span>02 OCT. 2026</span><span>OPEN WRITEUP ↗</span></div>
+   </a>
+   <a class="kps-writeup-card reveal" href="https://kernel.panic.systems/writeups/example-ctf-sqli/" target="_blank" rel="noopener">
+    <div class="kps-writeup-top"><span>WEB / 100 PTS</span><b>EASY</b></div><h3>Login Bypass</h3><p>ExampleCTF 2024. Analyse d'un défaut de validation d'entrée dans un formulaire d'authentification et explication de la faille SQLi.</p><div class="kps-writeup-bottom"><span>20 MARS 2024</span><span>OPEN WRITEUP ↗</span></div>
+   </a>
+  </div>
+  <div class="kps-ctf-types reveal"><span>WEB</span><span>REVERSE</span><span>CRYPTO</span><span>PWN</span><span>FORENSICS</span><span>OSINT</span></div>
+ </div>
+</section>
+
+<section class="kps-section" id="technos">
+ <div class="wrap">
+  <div class="kps-section-heading reveal"><div><div class="eyebrow">~/technos · STACK & TOOLING</div><h2>Les outils derrière <em>les idées.</em></h2></div><a class="kps-text-link" href="https://kernel.panic.systems/techno/" target="_blank" rel="noopener">Page technos officielle ↗</a></div>
+  <p class="kps-section-intro reveal">Les projets publiés par KPS font appel à plusieurs environnements et technologies. La rubrique officielle Technos est actuellement sans article.</p>
+  <div class="kps-tech-grid reveal">
+   <div><small>LANGAGES & FRAMEWORKS</small><b>Golang</b><b>Svelte 5</b><b>Astro 6</b><b>Tailwind CSS</b></div>
+   <div><small>OUTILS & ENVIRONNEMENTS</small><b>Docker</b><b>Bun</b><b>Nix</b><b>Linux / Bash</b></div>
+   <div><small>DOMAINES CTF</small><b>Web security</b><b>Reverse engineering</b><b>Cryptography</b><b>Forensics</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="kps-section kps-section-alt" id="events">
+ <div class="wrap">
+  <div class="kps-section-heading reveal"><div><div class="eyebrow">~/events · COMMUNITY LIFE</div><h2>On se retrouve <em>sur le terrain.</em></h2></div><a class="kps-text-link" href="https://kernel.panic.systems/evenements/" target="_blank" rel="noopener">Tous les événements ↗</a></div>
+  <div class="kps-event-list">
+   <article class="kps-event-row reveal"><div class="kps-event-date"><b>08</b><span>OCT<br>2026</span></div><div class="kps-event-copy"><span>ATELIER · OPEN SOURCE</span><h3>Hacktoberfest</h3><p>Un atelier pour réaliser sa première contribution open-source et apprendre à contribuer efficacement avec l'IA.</p></div><span class="kps-event-state past">PASSÉ</span></article>
+   <article class="kps-event-row reveal"><div class="kps-event-date"><b>29—30</b><span>SEP<br>2026</span></div><div class="kps-event-copy"><span>INSTALLATION · LINUX</span><h3>Installfest 2026</h3><p>Des sessions d'accompagnement à l'installation d'Ubuntu pour préparer l'environnement de travail des étudiants à l'ESIEA.</p></div><span class="kps-event-state past">PASSÉ</span></article>
+  </div>
+ </div>
+</section>
+
+<section class="kps-section" id="team">
+ <div class="wrap">
+  <div class="kps-section-heading reveal"><div><div class="eyebrow">~/team · THE PEOPLE</div><h2>Une équipe. Plusieurs <em>pôles.</em></h2></div><a class="kps-text-link" href="https://kernel.panic.systems/equipe/" target="_blank" rel="noopener">Voir l'équipe officielle ↗</a></div>
+  <p class="kps-section-intro reveal">Le site KPS présente un bureau général et des membres répartis par pôles d'activité. Chacun contribue selon ses compétences et ses centres d'intérêt.</p>
+  <div class="kps-team-grid reveal">
+   <div><span>01</span><b>TECH</b><small>Développement & outils</small></div>
+   <div><span>02</span><b>CYBER</b><small>Cybersécurité & défense</small></div>
+   <div><span>03</span><b>CTF</b><small>Compétitions & writeups</small></div>
+   <div><span>04</span><b>COMMUNICATION</b><small>Vie de l'association</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="section play-section runner-section" id="glacier">
+<div class="wrap">
+<div class="game-intro">
+<div class="section-head reveal">
+<div class="eyebrow">KPS ARCADE / LOCAL MULTIPLAYER</div>
+<h2>Pingu Run.<br/><em>One keyboard. Two tracks.</em></h2>
+<p>Le KPS Challenge dure 3 minutes : 12 secteurs, une vitesse qui grimpe et des vagues d’obstacles de plus en plus exigeantes. Joue en solo pour battre ton record ou défie quelqu’un en Duo sur le même ordinateur.</p>
+</div>
+<div class="game-difficulty reveal"><span class="difficulty-dot"></span> KPS 3-MINUTE CHALLENGE <b>SOLO / LOCAL DUO</b></div>
+</div>
+<div aria-label="Choisir le nombre de joueurs" class="game-mode-picker reveal" role="group">
+<button class="mode-btn active" data-mode="solo" aria-pressed="true" type="button">Solo · 1 joueur</button>
+<button class="mode-btn" data-mode="duo" aria-pressed="false" type="button">Duo · 2 joueurs</button>
+</div>
+<div class="game-shell runner-shell reveal">
+<div class="game-top runner-top">
+<div class="runner-brand"><span class="runner-brand-mark">✦</span><div><div class="eyebrow">KPS ARCADE · MODE <span id="runnerModeLabel">SOLO</span></div><div class="game-title">PINGU RUN <span class="runner-live"><i></i> 3 MIN CHALLENGE</span></div><div class="game-subtitle">3-MINUTE CHALLENGE · SOLO / DUO · HIGH SCORE</div></div></div>
+<div class="game-meta runner-meta">
+<div class="runner-stat"><small>SCORE P1</small><b id="scoreP1">0</b><em id="livesP1">♥ ♥ ♥</em></div>
+<div class="runner-stat"><small>RECORD P1</small><b id="bestP1">0</b></div>
+<div class="runner-stat p2-stat" id="p2Hud"><small>SCORE P2</small><b id="scoreP2">0</b><em id="livesP2">♥ ♥ ♥</em></div>
+<div class="runner-stat p2-stat" id="p2BestHud"><small>RECORD P2</small><b id="bestP2">0</b></div>
+<div class="runner-stat"><small>VITESSE</small><b id="speedValue">1.0×</b></div>
+<div class="runner-stat"><small>CRISTAUX</small><b id="crystalCount">0</b></div>
+</div>
+</div>
+<aside aria-label="Choix du skin de Pingu" class="skin-station">
+<div class="skin-station-heading">
+<span class="eyebrow">KPS ARCADE / LOADOUT</span>
+<h3>Ton Pingu.<br/><em>Ton run.</em></h3>
+<p>Choisis la tenue de chaque joueur avant le départ.</p>
+</div>
+<div aria-label="Choisir le joueur à personnaliser" class="skin-player-tabs" role="group">
+<button class="skin-player-tab active" data-skin-player="1" type="button">P1 · SOLO</button>
+<button class="skin-player-tab" data-skin-player="2" disabled="" type="button">P2 · DUO</button>
+</div>
+<div aria-label="Roue de sélection des skins" class="skin-wheel" id="skinWheel">
+<div class="skin-wheel-orbit">
+<span class="skin-wheel-track"></span>
+<button aria-label="Pingu Classic" class="skin-wheel-item selected" data-skin="classic" style="--angle:0deg" title="Pingu Classic" type="button"><span class="skin-wheel-face skin-classic"><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg></span><small>01</small></button>
+<button aria-label="Pingu Explorer" class="skin-wheel-item" data-skin="explorer" style="--angle:60deg" title="Pingu Explorer" type="button"><span class="skin-wheel-face skin-explorer"><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg></span><small>02</small></button>
+<button aria-label="Pingu Cyber" class="skin-wheel-item" data-skin="cyber" style="--angle:120deg" title="Pingu Cyber" type="button"><span class="skin-wheel-face skin-cyber"><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg></span><small>03</small></button>
+<button aria-label="Pingu Aurora" class="skin-wheel-item" data-skin="aurora" style="--angle:180deg" title="Pingu Aurora" type="button"><span class="skin-wheel-face skin-aurora"><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg></span><small>04</small></button>
+<button aria-label="Pingu Midnight" class="skin-wheel-item" data-skin="midnight" style="--angle:240deg" title="Pingu Midnight" type="button"><span class="skin-wheel-face skin-midnight"><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg></span><small>05</small></button>
+<button aria-label="Pingu Gold" class="skin-wheel-item" data-skin="gold" style="--angle:300deg" title="Pingu Gold" type="button"><span class="skin-wheel-face skin-gold"><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg></span><small>06</small></button>
+</div>
+<div class="skin-wheel-core" id="skinWheelCore"><svg class="skin-preview skin-classic" id="skinPreview" viewbox="0 0 200 230"><use href="#pingu"></use></svg><span class="skin-core-accessory" id="skinCoreAccessory">✦</span></div>
+<span class="skin-wheel-pointer">◆</span>
+</div>
+<div class="skin-selected-info"><small>SKIN SÉLECTIONNÉ</small><b id="skinName">Pingu Classic</b><span id="skinDescription">Le look original de Pingu.</span></div>
+<div class="skin-wheel-actions"><button aria-label="Skin précédent" id="skinPrev" type="button">‹</button><button id="skinSpin" type="button">↻ ROULETTE</button><button aria-label="Skin suivant" id="skinNext" type="button">›</button></div>
+<div class="skin-station-foot"><span class="skin-live-dot"></span> 6 TENUES · SAUVEGARDE LOCALE</div>
+</aside>
+<div aria-label="Pingu Run. P1 : W ou espace pour sauter, S pour glisser. P2 : flèche haut ou I pour sauter, flèche bas ou K pour glisser." class="runner-stage" id="stage" tabindex="0">
+<div class="runner-sky"><div class="runner-moon"></div><div class="runner-aurora"></div><div class="runner-cloud cloud-a"></div><div class="runner-cloud cloud-b"></div><div class="runner-ridge ridge-back"></div><div class="runner-ridge ridge-front"></div></div>
+<div aria-live="polite" class="runner-survival-hud">
+<div><small>SECTEUR</small><b id="sectorLabel">01 / 12 · CRÊTE DU DÉPART</b></div>
+<div class="runner-survival-clock"><small>SURVIE</small><b id="survivalTime">00:00:00 <i>/ 00:03:00</i></b></div>
+<div class="runner-survival-track"><span id="survivalProgress"></span></div>
+</div>
+<div aria-hidden="true" class="runner-mountain-layer" id="runnerMountainLayer"></div>
+<div class="runner-scenery" id="runnerScenery"></div>
+<div class="runner-lane lane-one" id="laneOne"><span class="lane-label">P1 · KPS TRACK</span></div>
+<div class="runner-lane lane-two" id="laneTwo"><span class="lane-label">P2 · KPS TRACK</span></div>
+<div aria-label="Obstacles de glace" id="runnerObstacleLayer"></div>
+<div aria-label="Cristaux à collecter" id="runnerCollectibleLayer"></div>
+<div aria-live="polite" id="runnerEffectLayer"></div>
+<div aria-label="Pingu joueur 1" class="runner-player player-one" id="player1"><span class="player-tag">P1</span><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg><span aria-hidden="true" class="runner-skin-accessory">✦</span><span class="runner-shadow"></span></div>
+<div aria-label="Pingu joueur 2" class="runner-player player-two" id="player2"><span class="player-tag">P2</span><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg><span aria-hidden="true" class="runner-skin-accessory">✦</span><span class="runner-shadow"></span></div>
+<div class="runner-start-screen" id="gameOverlay">
+<div class="runner-overlay-card">
+<div class="runner-mascots"><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg><svg viewbox="0 0 200 230"><use href="#pingu"></use></svg></div>
+<div class="eyebrow" id="overlayEyebrow">KPS ARCADE · SOLO</div>
+<h3 id="overlayTitle">Ready to run?</h3>
+<p id="overlayText">P1 : W / Espace pour sauter, S pour glisser. En Duo, P2 utilise ↑ / I pour sauter et ↓ / K pour glisser. Chaque cristal rapporte +100 points.</p>
+<div class="runner-result" hidden="" id="overlayResult"></div>
+<button class="btn-primary" id="startGameBtn" type="button">Start game ↗</button>
+</div>
+</div>
+<div aria-live="polite" class="runner-toast" id="runnerToast"></div>
+<div aria-hidden="true" class="runner-speed-lines" id="runnerSpeedLines"></div>
+</div>
+<div class="game-controls runner-controls">
+<div class="control-copy" id="controlCopy">P1 : W / Espace pour sauter · S pour glisser · E pour le bouclier. P2 : ↑ / I pour sauter · ↓ / K pour glisser · Shift pour le bouclier.</div>
+<form aria-label="Console de protection HTML" class="runner-power-form" id="runnerPowerForm">
+<div class="power-form-copy"><small>POWER-UP / DEFENSE</small><b>Shield module</b><span>Ramasse un noyau, puis active ton bouclier pour absorber un choc.</span></div>
+<button class="shield-control" id="p1ShieldBtn" type="submit"><span>✧</span> P1 · BOUCLIER <output id="p1ShieldCount">0</output><kbd>E</kbd></button>
+<button class="shield-control p2-shield-control" id="p2ShieldBtn" type="button"><span>✧</span> P2 · BOUCLIER <output id="p2ShieldCount">0</output><kbd>SHIFT</kbd></button>
+</form>
+<div class="touch-controls runner-touch-controls">
+<div class="touch-group" id="p1TouchGroup"><span>P1</span><button aria-label="Joueur 1 sauter" id="p1Jump" type="button">↑</button><button aria-label="Joueur 1 glisser" id="p1Slide" type="button">↓</button></div>
+<div class="touch-group p2-touch-group" id="p2TouchGroup"><span>P2</span><button aria-label="Joueur 2 sauter" id="p2Jump" type="button">↑</button><button aria-label="Joueur 2 glisser" id="p2Slide" type="button">↓</button></div>
+</div>
+<div class="runner-actions"><button class="game-reset runner-pause" disabled="" id="pauseGameBtn" type="button">Pause</button><button class="game-reset" id="resetGameBtn" type="button">Recommencer ↻</button></div>
+</div>
+<div class="game-footnote" id="gameFootnote">Chaque cristal vaut +100 points. Les records Solo, P1 et P2 sont sauvegardés sur cet appareil. La vitesse et les obstacles augmentent progressivement.</div>
+</div>
+<div class="runner-rules reveal">
+<div><span>01</span><b>Jump</b><small>Saute au-dessus des pics, blocs et crevasses.</small></div>
+<div><span>02</span><b>Slide</b><small>Glisse sous les stalactites et les barrières basses.</small></div>
+<div><span>03</span><b>Collect</b><small>Ramasse les cristaux pour gagner +100 points.</small></div>
+<div><span>04</span><b>Survive</b><small>Survis 3 minutes : 12 secteurs, vitesse et obstacles augmentent.</small></div>
+</div>
+<p class="runner-record-note">Record personnel sauvegardé dans ce navigateur. Pour participer au challenge communautaire, partage une capture de ton score final.</p>
+
+
+</div>
+<div class="kps-duo-guide reveal">
+<div class="kps-duo-guide-head">
+<span class="eyebrow">LOCAL MULTIPLAYER / SAME PC</span>
+<h3>Two players. Two independent controls.</h3>
+<p>Chaque joueur possède sa propre piste, son score, ses vies, son record et son skin. Les deux peuvent sauter et glisser en même temps.</p>
+</div>
+<div class="kps-duo-grid">
+<article class="kps-duo-card red">
+<span class="kps-player-chip">PLAYER 01 / KPS TRACK</span>
+<b>W / SPACE</b><small>Jump</small>
+<b>S</b><small>Slide</small>
+<b>E</b><small>Shield</small>
+</article>
+<article class="kps-duo-card blue">
+<span class="kps-player-chip">PLAYER 02 / KPS TRACK</span>
+<b>↑ or I</b><small>Jump</small>
+<b>↓ or K</b><small>Slide</small>
+<b>SHIFT</b><small>Shield</small>
+</article>
+</div>
+<p class="kps-duo-note">Tip: choisissez Duo avant de lancer la partie. Les touches I / K sont une alternative aux flèches directionnelles pour le deuxième joueur.</p>
+</div></section>
+
+<section class="kps-contact-band">
+ <div class="wrap kps-contact-inner reveal">
+  <div><div class="eyebrow">JOIN THE NETWORK</div><h2>Curieux de cybersécurité ?<br><em>Rejoins la communauté.</em></h2><p>Retrouve les liens de recrutement, Discord, Instagram, LinkedIn et adhésion sur les canaux de KPS.</p></div>
+  <a class="btn-primary" href="https://kplink.panic.systems/" target="_blank" rel="noopener">Tous les liens KPS ↗</a>
+ </div>
+</section>
+</main>
+
+<footer class="kps-footer">
+ <div class="wrap kps-footer-main">
+  <div class="kps-footer-brand"><div class="kps-footer-logo">K<span>/</span>PS</div><div><b>KERNEL PANIC SYSTEMS</b><small>Association d'informatique et de cybersécurité</small></div></div>
+  <div class="kps-footer-location"><small>LOCALISATION</small><b>ESIEA Paris</b><span>4 allée Katherine Johnson<br>94200 Ivry-sur-Seine, France</span></div>
+  <div class="kps-footer-links"><small>OFFICIAL WEBSITE</small><a href="https://kernel.panic.systems/" target="_blank" rel="noopener">kernel.panic.systems ↗</a><a href="https://kplink.panic.systems/" target="_blank" rel="noopener">KPLinks / Contact ↗</a></div>
+ </div>
+ <div class="wrap kps-footer-bottom"><span>ASSOCIATION LOI 1901 · 1998—2026</span><span>© 2026 KERNEL PANIC SYSTEMS</span><a href="#home">BACK TO TOP ↑</a></div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
